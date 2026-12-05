@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do — Organize seu dia</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Estilos da aplicação -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <main class="app-container" aria-label="Aplicativo de gerenciamento de tarefas To-Do">
+
+      <!-- Cabeçalho -->
+      <header class="app-header">
+        <div class="header-left">
+          <div class="brand-row">
+            <span class="brand-icon" aria-hidden="true">
+              <i class="fa-regular fa-circle-check"></i>
+            </span>
+            <span class="brand-name">To-Do</span>
+          </div>
+          <h1 class="greeting">Olá! Vamos organizar seu dia?</h1>
+          <p class="header-meta">
+            <span id="current-date"></span>
+            <span class="meta-dot" aria-hidden="true">•</span>
+            <span id="header-summary">0 pendentes · 0 concluídas</span>
+          </p>
+        </div>
+
+        <div class="header-right">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Alternar entre tema claro e escuro"
+          >
+            <i class="fa-regular fa-moon" id="theme-icon" aria-hidden="true"></i>
+            <span id="theme-label">Modo noturno</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Indicadores de produtividade -->
+      <section class="stats-grid" aria-label="Indicadores de produtividade">
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-title">Todas as tarefas</span>
+            <span class="stat-badge stat-badge-all" aria-hidden="true">
+              <i class="fa-solid fa-list-check"></i>
+            </span>
+          </div>
+          <p class="stat-value" id="stat-total">0</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-title">Tarefas pendentes</span>
+            <span class="stat-badge stat-badge-pending" aria-hidden="true">
+              <i class="fa-regular fa-clock"></i>
+            </span>
+          </div>
+          <p class="stat-value" id="stat-pending">0</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-title">Tarefas concluídas</span>
+            <span class="stat-badge stat-badge-completed" aria-hidden="true">
+              <i class="fa-regular fa-circle-check"></i>
+            </span>
+          </div>
+          <p class="stat-value" id="stat-completed">0</p>
+        </article>
+      </section>
+
+      <!-- Formulário de cadastro de tarefas -->
+      <section class="task-form-card" aria-label="Cadastrar nova tarefa">
+        <form id="task-form" novalidate>
+          <div class="form-top-row">
+            <div class="input-icon-wrapper">
+              <i class="fa-regular fa-circle-check input-leading-icon" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="task-description"
+                class="form-input"
+                placeholder="O que você precisa fazer hoje?"
+                aria-label="Descrição da tarefa"
+                maxlength="160"
+                required
+              >
+            </div>
+            <button type="submit" class="btn-primary" id="add-task-btn">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              <span>Adicionar tarefa</span>
+            </button>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+
+          <div class="form-bottom-row">
+            <div class="form-field">
+              <label for="task-priority" class="field-label">Prioridade</label>
+              <select id="task-priority" class="form-select">
+                <option value="alta">Alta</option>
+                <option value="media" selected>Média</option>
+                <option value="baixa">Baixa</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="task-category" class="field-label">Categoria</label>
+              <select id="task-category" class="form-select">
+                <option value="Trabalho" selected>Trabalho</option>
+                <option value="Pessoal">Pessoal</option>
+                <option value="Estudos">Estudos</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="task-due-date" class="field-label">Vencimento (opcional)</label>
+              <input type="date" id="task-due-date" class="form-input-date">
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Barra de filtros e ordenação -->
+      <section class="controls-bar" aria-label="Filtros e ordenação">
+        <div class="filter-pills" role="tablist" aria-label="Filtrar tarefas por situação">
+          <button type="button" class="filter-pill active" data-filter="todas" role="tab" aria-selected="true">
+            Todas
+          </button>
+          <button type="button" class="filter-pill" data-filter="pendentes" role="tab" aria-selected="false">
+            Pendentes
+          </button>
+          <button type="button" class="filter-pill" data-filter="concluidas" role="tab" aria-selected="false">
+            Concluídas
+          </button>
+        </div>
+
+        <div class="sort-control">
+          <label for="sort-select" class="sort-label">Organizar por:</label>
+          <select id="sort-select" class="sort-select" aria-label="Ordenar tarefas">
+            <option value="created">Data de criação</option>
+            <option value="dueDate">Data de vencimento</option>
+            <option value="priority">Prioridade</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Listagem de tarefas -->
+      <section class="task-list-section" aria-label="Lista de tarefas">
+        <ul id="task-list" class="task-list"></ul>
+
+        <div id="empty-state" class="empty-state hidden" aria-live="polite">
+          <div class="empty-icon" aria-hidden="true">
+            <i class="fa-regular fa-clipboard"></i>
+          </div>
+          <h2 class="empty-title" id="empty-title">Nenhuma tarefa por aqui</h2>
+          <p class="empty-subtitle" id="empty-subtitle">
+            Adicione uma nova tarefa acima para começar a organizar seu dia.
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal de edição de tarefa -->
+  <div id="edit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="edit-modal-title" class="modal-title">Editar tarefa</h2>
+        <button type="button" class="modal-close-btn" id="close-edit-modal" aria-label="Fechar modal de edição">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form id="edit-form" novalidate>
+        <input type="hidden" id="edit-task-id">
+
+        <div class="modal-body">
+          <div class="form-field">
+            <label for="edit-task-description" class="field-label">Descrição</label>
+            <input
+              type="text"
+              id="edit-task-description"
+              class="form-input"
+              maxlength="160"
+              required
+            >
+            <p class="form-error" id="edit-form-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="modal-grid">
+            <div class="form-field">
+              <label for="edit-task-priority" class="field-label">Prioridade</label>
+              <select id="edit-task-priority" class="form-select">
+                <option value="alta">Alta</option>
+                <option value="media">Média</option>
+                <option value="baixa">Baixa</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="edit-task-category" class="field-label">Categoria</label>
+              <select id="edit-task-category" class="form-select">
+                <option value="Trabalho">Trabalho</option>
+                <option value="Pessoal">Pessoal</option>
+                <option value="Estudos">Estudos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-task-due-date" class="field-label">Vencimento (opcional)</label>
+            <input type="date" id="edit-task-due-date" class="form-input-date">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancel-edit-btn">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de confirmação de exclusão -->
+  <div id="delete-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="delete-modal-title" class="modal-title">Excluir tarefa</h2>
+        <button type="button" class="modal-close-btn" id="close-delete-modal" aria-label="Fechar modal de exclusão">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-message">
+          Tem certeza que deseja excluir a tarefa <strong id="delete-task-name"></strong>? Essa ação não pode ser desfeita.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancel-delete-btn">Cancelar</button>
+        <button type="button" class="btn-danger" id="confirm-delete-btn">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de feedback visual -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

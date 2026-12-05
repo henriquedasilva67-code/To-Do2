@@ -1,0 +1,909 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do — Organize seu dia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes taskEnter {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes toastEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-task-enter {
+      animation: taskEnter 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+
+    .animate-toast-enter {
+      animation: toastEnter 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-task-enter,
+      .animate-toast-enter {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container transition-colors duration-state-change">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-6 sm:gap-8">
+
+      <!-- Cabeçalho -->
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            </div>
+            <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="headline-md">To-Do</span>
+          </div>
+          <h1 class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+            Olá! Vamos organizar seu dia?
+          </h1>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span id="current-date" class="font-body text-body-md capitalize" data-design-text-token="body-md">Sábado, 5 de dezembro de 2026</span>
+            <span aria-hidden="true" class="text-light-outline-variant dark:text-dark-outline-variant">•</span>
+            <span id="header-summary" class="font-body text-body-md tabular-nums" data-design-text-token="body-md">4 pendentes · 2 concluídas</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" aria-label="Alternar modo noturno" class="self-start sm:self-end inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+          <span id="theme-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          <span id="theme-toggle-label" data-design-text-token="label-md">Modo noturno</span>
+        </button>
+      </header>
+
+      <!-- Área de resumo -->
+      <section aria-label="Resumo das tarefas" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-stretch">
+        <div role="button" tabindex="0" data-summary-filter="all" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-4 cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Todas as tarefas</span>
+            <span class="w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checklist</span>
+            </span>
+          </div>
+          <p id="count-all" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">6</p>
+        </div>
+
+        <div role="button" tabindex="0" data-summary-filter="pending" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-4 cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Tarefas pendentes</span>
+            <span class="w-8 h-8 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pending_actions</span>
+            </span>
+          </div>
+          <p id="count-pending" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">4</p>
+        </div>
+
+        <div role="button" tabindex="0" data-summary-filter="completed" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-4 cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Tarefas concluídas</span>
+            <span class="w-8 h-8 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">task_alt</span>
+            </span>
+          </div>
+          <p id="count-completed" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">2</p>
+        </div>
+      </section>
+
+      <!-- Área de cadastro de tarefas -->
+      <section aria-label="Adicionar nova tarefa" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-4 sm:p-5 shadow-sm">
+        <form id="task-form" class="flex flex-col gap-4" novalidate>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 relative flex items-center">
+              <span class="sr-only">Nome da tarefa</span>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">add_task</span>
+              <input id="task-title-input" type="text" placeholder="O que você precisa fazer hoje?" autocomplete="off" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant pl-10 pr-4 py-2.5 font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <button id="add-task-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2 active:scale-[0.98] shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Adicionar tarefa</span>
+            </button>
+          </div>
+
+          <div id="form-error" class="hidden text-danger dark:text-dark-error font-body text-body-md flex items-center gap-1.5" role="alert">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+            <span data-design-text-token="body-md">Digite um nome para a tarefa antes de adicionar.</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-light-surface-container dark:border-dark-outline-variant">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Prioridade</span>
+              <select id="task-priority-input" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change">
+                <option value="baixa">Baixa</option>
+                <option value="media" selected>Média</option>
+                <option value="alta">Alta</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Categoria</span>
+              <select id="task-category-input" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change">
+                <option value="Pessoal">Pessoal</option>
+                <option value="Trabalho" selected>Trabalho</option>
+                <option value="Estudos">Estudos</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Vencimento (opcional)</span>
+              <input id="task-due-input" type="date" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change">
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <!-- Filtros e organização -->
+      <section aria-label="Filtros e ordenação" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por situação">
+          <button type="button" data-filter="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span data-design-text-token="label-md">Todas</span>
+          </button>
+          <button type="button" data-filter="pending" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span data-design-text-token="label-md">Pendentes</span>
+          </button>
+          <button type="button" data-filter="completed" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span data-design-text-token="label-md">Concluídas</span>
+          </button>
+        </div>
+
+        <label class="flex items-center gap-2 self-start sm:self-auto">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Organizar por:</span>
+          <select id="sort-select" class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-3 py-1.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change">
+            <option value="created">Data de criação</option>
+            <option value="priority">Prioridade</option>
+            <option value="due">Data de vencimento</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Lista de tarefas -->
+      <section aria-label="Lista de tarefas" class="flex flex-col gap-3">
+        <ul id="task-list" class="flex flex-col gap-3" aria-live="polite"></ul>
+
+        <!-- Estado vazio amigável -->
+        <div id="empty-state" class="hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-dashed border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-8 sm:p-10 text-center flex flex-col items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">inbox</span>
+          </div>
+          <div class="flex flex-col gap-1 max-w-sm">
+            <h2 id="empty-title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Nenhuma tarefa por aqui</h2>
+            <p id="empty-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Tudo em ordem! Adicione uma nova tarefa acima para começar a organizar o seu dia.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal de confirmação de exclusão -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 dark:bg-dark-surface-container-lowest/70 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-lg shadow-lg max-w-md w-full p-6 flex flex-col gap-4 animate-toast-enter">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_forever</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 id="delete-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Excluir tarefa?</h2>
+          <p id="delete-modal-message" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Tem certeza que deseja excluir esta tarefa? Essa ação não pode ser desfeita.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="cancel-delete-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button id="confirm-delete-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center px-4 py-2 rounded bg-danger text-on-danger font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger">
+          <span data-design-text-token="label-lg">Excluir</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de feedback visual -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-40 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      // Dados temporários em memória
+      let tasks = [
+        {
+          id: 'task-1',
+          title: 'Revisar apresentação do planejamento semanal',
+          priority: 'alta',
+          category: 'Trabalho',
+          dueDate: '2026-12-06',
+          completed: false,
+          createdAt: Date.now() - 500000
+        },
+        {
+          id: 'task-2',
+          title: 'Estudar padrões de arquitetura limpa em TypeScript',
+          priority: 'media',
+          category: 'Estudos',
+          dueDate: '2026-12-08',
+          completed: false,
+          createdAt: Date.now() - 400000
+        },
+        {
+          id: 'task-3',
+          title: 'Agendar consulta de rotina no dentista',
+          priority: 'baixa',
+          category: 'Pessoal',
+          dueDate: '2026-12-10',
+          completed: false,
+          createdAt: Date.now() - 300000
+        },
+        {
+          id: 'task-4',
+          title: 'Enviar relatório de métricas para a equipe',
+          priority: 'alta',
+          category: 'Trabalho',
+          dueDate: '2026-12-05',
+          completed: false,
+          createdAt: Date.now() - 200000
+        },
+        {
+          id: 'task-5',
+          title: 'Organizar mesa de trabalho e cadernos',
+          priority: 'baixa',
+          category: 'Pessoal',
+          dueDate: '2026-12-05',
+          completed: true,
+          createdAt: Date.now() - 600000
+        },
+        {
+          id: 'task-6',
+          title: 'Concluir módulo de acessibilidade web (WCAG)',
+          priority: 'media',
+          category: 'Estudos',
+          dueDate: '2026-12-04',
+          completed: true,
+          createdAt: Date.now() - 700000
+        }
+      ];
+
+      let currentFilter = 'all';
+      let currentSort = 'created';
+      let editingTaskId = null;
+      let pendingDeleteId = null;
+
+      // Elementos do DOM
+      const currentDateEl = document.getElementById('current-date');
+      const headerSummaryEl = document.getElementById('header-summary');
+      const countAllEl = document.getElementById('count-all');
+      const countPendingEl = document.getElementById('count-pending');
+      const countCompletedEl = document.getElementById('count-completed');
+
+      const taskForm = document.getElementById('task-form');
+      const titleInput = document.getElementById('task-title-input');
+      const priorityInput = document.getElementById('task-priority-input');
+      const categoryInput = document.getElementById('task-category-input');
+      const dueInput = document.getElementById('task-due-input');
+      const formErrorEl = document.getElementById('form-error');
+
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const summaryCards = document.querySelectorAll('[data-summary-filter]');
+      const sortSelect = document.getElementById('sort-select');
+      const taskListEl = document.getElementById('task-list');
+      const emptyStateEl = document.getElementById('empty-state');
+      const emptyTitleEl = document.getElementById('empty-title');
+      const emptySubtitleEl = document.getElementById('empty-subtitle');
+
+      const deleteModal = document.getElementById('delete-modal');
+      const deleteModalMessage = document.getElementById('delete-modal-message');
+      const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+      const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+      const toastContainer = document.getElementById('toast-container');
+
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeToggleIcon = document.getElementById('theme-toggle-icon');
+      const themeToggleLabel = document.getElementById('theme-toggle-label');
+
+      // Alternar modo noturno
+      function updateThemeToggleUI(isDark) {
+        themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        themeToggleIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        themeToggleLabel.textContent = isDark ? 'Modo claro' : 'Modo noturno';
+      }
+
+      themeToggleBtn.addEventListener('click', function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        updateThemeToggleUI(isDark);
+        showToast(
+          isDark ? 'Modo noturno ativado' : 'Modo claro ativado',
+          isDark ? 'dark_mode' : 'light_mode'
+        );
+      });
+
+      const PRIORITY_WEIGHT = { alta: 3, media: 2, baixa: 1 };
+      const PRIORITY_CONFIG = {
+        alta: {
+          id: 'chip-priority-high',
+          label: 'Alta',
+          classes: 'bg-danger-container text-on-danger-container'
+        },
+        media: {
+          id: 'chip-priority-medium',
+          label: 'Média',
+          classes: 'bg-warning-container text-on-warning-container'
+        },
+        baixa: {
+          id: 'chip-priority-low',
+          label: 'Baixa',
+          classes: 'bg-success-container text-on-success-container'
+        }
+      };
+
+      // Atualiza data atual
+      function renderDate() {
+        const now = new Date();
+        const formatted = now.toLocaleDateString('pt-BR', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        currentDateEl.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+      }
+
+      // Formata data YYYY-MM-DD para DD/MM/YYYY
+      function formatDueDate(dateStr) {
+        if (!dateStr) return '';
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return dateStr;
+        return parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+
+      // Exibe toast de feedback
+      function showToast(message, iconName) {
+        const toast = document.createElement('div');
+        toast.className = 'animate-toast-enter pointer-events-auto flex items-center gap-2.5 bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface px-4 py-2.5 rounded-md shadow-md';
+        toast.innerHTML =
+          '<span class="material-symbols-outlined text-[18px] text-light-inverse-primary dark:text-dark-inverse-primary" aria-hidden="true">' + (iconName || 'check_circle') + '</span>' +
+          '<span class="font-body text-body-md" data-design-text-token="body-md"></span>';
+        toast.querySelector('span:last-child').textContent = message;
+        toastContainer.appendChild(toast);
+
+        setTimeout(function () {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 150ms ease-out';
+          setTimeout(function () {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 160);
+        }, 2600);
+      }
+
+      // Atualiza contadores e resumo
+      function updateIndicators() {
+        const total = tasks.length;
+        const completed = tasks.filter(function (t) { return t.completed; }).length;
+        const pending = total - completed;
+
+        countAllEl.textContent = String(total);
+        countPendingEl.textContent = String(pending);
+        countCompletedEl.textContent = String(completed);
+
+        const pLabel = pending === 1 ? 'pendente' : 'pendentes';
+        const cLabel = completed === 1 ? 'concluída' : 'concluídas';
+        headerSummaryEl.textContent = pending + ' ' + pLabel + ' · ' + completed + ' ' + cLabel;
+      }
+
+      // Atualiza visual dos filtros
+      function updateFilterUI() {
+        filterChips.forEach(function (chip) {
+          const isActive = chip.getAttribute('data-filter') === currentFilter;
+          chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          if (isActive) {
+            chip.className = 'filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+          } else {
+            chip.className = 'filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+          }
+        });
+      }
+
+      // Filtra e ordena tarefas
+      function getVisibleTasks() {
+        const filtered = tasks.filter(function (task) {
+          if (currentFilter === 'pending') return !task.completed;
+          if (currentFilter === 'completed') return task.completed;
+          return true;
+        });
+
+        return filtered.slice().sort(function (a, b) {
+          if (currentSort === 'priority') {
+            const diff = PRIORITY_WEIGHT[b.priority] - PRIORITY_WEIGHT[a.priority];
+            if (diff !== 0) return diff;
+            return b.createdAt - a.createdAt;
+          }
+          if (currentSort === 'due') {
+            if (!a.dueDate && !b.dueDate) return b.createdAt - a.createdAt;
+            if (!a.dueDate) return 1;
+            if (!b.dueDate) return -1;
+            if (a.dueDate !== b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+            return PRIORITY_WEIGHT[b.priority] - PRIORITY_WEIGHT[a.priority];
+          }
+          return b.createdAt - a.createdAt;
+        });
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // Renderiza lista de tarefas
+      function renderTasks() {
+        updateIndicators();
+        updateFilterUI();
+
+        const visible = getVisibleTasks();
+        taskListEl.innerHTML = '';
+
+        if (visible.length === 0) {
+          emptyStateEl.classList.remove('hidden');
+          if (tasks.length === 0) {
+            emptyTitleEl.textContent = 'Nenhuma tarefa cadastrada';
+            emptySubtitleEl.textContent = 'Tudo em ordem! Adicione uma nova tarefa acima para começar a organizar o seu dia.';
+          } else if (currentFilter === 'pending') {
+            emptyTitleEl.textContent = 'Nenhuma tarefa pendente';
+            emptySubtitleEl.textContent = 'Você concluiu todas as tarefas pendentes. Excelente trabalho!';
+          } else if (currentFilter === 'completed') {
+            emptyTitleEl.textContent = 'Nenhuma tarefa concluída ainda';
+            emptySubtitleEl.textContent = 'Marque uma tarefa como concluída para acompanhar seu progresso por aqui.';
+          }
+          return;
+        }
+
+        emptyStateEl.classList.add('hidden');
+
+        visible.forEach(function (task) {
+          const li = document.createElement('li');
+          li.className = 'animate-task-enter';
+
+          if (editingTaskId === task.id) {
+            li.innerHTML =
+              '<article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-2 border-light-primary dark:border-dark-primary rounded-md p-4 shadow-sm flex flex-col gap-3">' +
+                '<div class="flex flex-col gap-1">' +
+                  '<label class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Editar tarefa</label>' +
+                  '<input type="text" class="edit-title-input w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-lg text-light-on-surface dark:text-dark-on-surface focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none" value="' + escapeHtml(task.title) + '">' +
+                '</div>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
+                  '<label class="flex flex-col gap-1">' +
+                    '<span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Prioridade</span>' +
+                    '<select class="edit-priority-input rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-1.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:outline-none">' +
+                      '<option value="baixa"' + (task.priority === 'baixa' ? ' selected' : '') + '>Baixa</option>' +
+                      '<option value="media"' + (task.priority === 'media' ? ' selected' : '') + '>Média</option>' +
+                      '<option value="alta"' + (task.priority === 'alta' ? ' selected' : '') + '>Alta</option>' +
+                    '</select>' +
+                  '</label>' +
+                  '<label class="flex flex-col gap-1">' +
+                    '<span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Categoria</span>' +
+                    '<select class="edit-category-input rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-1.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:outline-none">' +
+                      '<option value="Pessoal"' + (task.category === 'Pessoal' ? ' selected' : '') + '>Pessoal</option>' +
+                      '<option value="Trabalho"' + (task.category === 'Trabalho' ? ' selected' : '') + '>Trabalho</option>' +
+                      '<option value="Estudos"' + (task.category === 'Estudos' ? ' selected' : '') + '>Estudos</option>' +
+                    '</select>' +
+                  '</label>' +
+                  '<label class="flex flex-col gap-1">' +
+                    '<span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Vencimento</span>' +
+                    '<input type="date" class="edit-due-input rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 py-1.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:outline-none" value="' + escapeHtml(task.dueDate || '') + '">' +
+                  '</label>' +
+                '</div>' +
+                '<div class="flex items-center justify-end gap-2 pt-1">' +
+                  '<button type="button" class="cancel-edit-btn inline-flex items-center justify-center px-3.5 py-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors">Cancelar</button>' +
+                  '<button type="button" class="save-edit-btn inline-flex items-center justify-center px-4 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors">Salvar alterações</button>' +
+                '</div>' +
+              '</article>';
+
+            const editInput = li.querySelector('.edit-title-input');
+            const saveBtn = li.querySelector('.save-edit-btn');
+            const cancelBtn = li.querySelector('.cancel-edit-btn');
+
+            function commitEdit() {
+              const newTitle = editInput.value.trim();
+              if (!newTitle) {
+                editInput.focus();
+                return;
+              }
+              task.title = newTitle;
+              task.priority = li.querySelector('.edit-priority-input').value;
+              task.category = li.querySelector('.edit-category-input').value;
+              task.dueDate = li.querySelector('.edit-due-input').value;
+              editingTaskId = null;
+              renderTasks();
+              showToast('Tarefa atualizada com sucesso', 'edit');
+            }
+
+            saveBtn.addEventListener('click', commitEdit);
+            cancelBtn.addEventListener('click', function () {
+              editingTaskId = null;
+              renderTasks();
+            });
+            editInput.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                commitEdit();
+              } else if (e.key === 'Escape') {
+                editingTaskId = null;
+                renderTasks();
+              }
+            });
+
+            taskListEl.appendChild(li);
+            editInput.focus();
+            return;
+          }
+
+          const prio = PRIORITY_CONFIG[task.priority] || PRIORITY_CONFIG.media;
+          const cardSurface = task.completed
+            ? 'bg-light-surface-container-low dark:bg-dark-surface-container border-light-outline-variant/70 dark:border-dark-outline-variant/60'
+            : 'bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary';
+
+          const titleClasses = task.completed
+            ? 'font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-through text-pretty'
+            : 'font-title text-title-md text-light-on-surface dark:text-dark-on-surface text-pretty';
+
+          const dueBadge = task.dueDate
+            ? '<span class="inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' +
+                '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_today</span>' +
+                escapeHtml(formatDueDate(task.dueDate)) +
+              '</span>'
+            : '';
+
+          const completedBadge = task.completed
+            ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">' +
+                '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">done</span>' +
+                'Concluída' +
+              '</span>'
+            : '';
+
+          li.innerHTML =
+            '<article data-component-id="' + (task.completed ? 'card-action-completed' : 'card-action') + '" data-component-type="card" data-component-variant="' + (task.completed ? 'filled' : 'action') + '" class="border rounded-md p-4 transition-colors duration-state-change ease-state-change ' + cardSurface + '">' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<div class="flex items-start gap-3.5 min-w-0 flex-1">' +
+                  '<label data-component-id="' + (task.completed ? 'checkbox-checked' : 'checkbox-standard') + '" data-component-type="checkbox" data-component-variant="' + (task.completed ? 'checked' : 'standard') + '" class="pt-0.5 cursor-pointer shrink-0">' +
+                    '<input type="checkbox" aria-label="Marcar tarefa como concluída" ' + (task.completed ? 'checked ' : '') + 'class="task-checkbox w-5 h-5 rounded-full border-2 border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary bg-transparent focus:ring-2 focus:ring-light-primary/30 dark:focus:ring-dark-primary/30 transition-colors duration-state-change cursor-pointer">' +
+                  '</label>' +
+                  '<div class="flex flex-col gap-2 min-w-0 flex-1">' +
+                    '<h3 class="' + titleClasses + '" data-design-text-token="title-md">' + escapeHtml(task.title) + '</h3>' +
+                    '<div class="flex flex-wrap items-center gap-2">' +
+                      '<span data-component-id="' + prio.id + '" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label text-label-md ' + prio.classes + '" data-design-text-token="label-md">' +
+                        '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">flag</span>' +
+                        prio.label +
+                      '</span>' +
+                      '<span data-component-id="chip-category" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">' +
+                        escapeHtml(task.category) +
+                      '</span>' +
+                      completedBadge +
+                      dueBadge +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-1 shrink-0">' +
+                  '<button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Editar tarefa" class="edit-btn inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">' +
+                    '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>' +
+                  '</button>' +
+                  '<button type="button" data-component-id="button-icon-danger" data-component-type="button" data-component-variant="icon" aria-label="Excluir tarefa" class="delete-btn inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change hover:bg-danger-container hover:text-on-danger-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger">' +
+                    '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+
+          const checkbox = li.querySelector('.task-checkbox');
+          const editBtn = li.querySelector('.edit-btn');
+          const deleteBtn = li.querySelector('.delete-btn');
+
+          checkbox.addEventListener('change', function () {
+            task.completed = checkbox.checked;
+            renderTasks();
+            showToast(
+              task.completed ? 'Tarefa concluída!' : 'Tarefa reaberta',
+              task.completed ? 'task_alt' : 'refresh'
+            );
+          });
+
+          editBtn.addEventListener('click', function () {
+            editingTaskId = task.id;
+            renderTasks();
+          });
+
+          deleteBtn.addEventListener('click', function () {
+            openDeleteModal(task);
+          });
+
+          taskListEl.appendChild(li);
+        });
+      }
+
+      // Adicionar tarefa
+      taskForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = titleInput.value.trim();
+        if (!title) {
+          formErrorEl.classList.remove('hidden');
+          titleInput.focus();
+          return;
+        }
+        formErrorEl.classList.add('hidden');
+
+        const newTask = {
+          id: 'task-' + Date.now(),
+          title: title,
+          priority: priorityInput.value,
+          category: categoryInput.value,
+          dueDate: dueInput.value,
+          completed: false,
+          createdAt: Date.now()
+        };
+
+        tasks.unshift(newTask);
+        titleInput.value = '';
+        dueInput.value = '';
+        if (currentFilter === 'completed') {
+          currentFilter = 'all';
+        }
+        renderTasks();
+        showToast('Tarefa adicionada!', 'add_task');
+      });
+
+      titleInput.addEventListener('input', function () {
+        if (titleInput.value.trim()) {
+          formErrorEl.classList.add('hidden');
+        }
+      });
+
+      // Filtros
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          currentFilter = chip.getAttribute('data-filter');
+          renderTasks();
+        });
+      });
+
+      summaryCards.forEach(function (card) {
+        function activateSummaryFilter() {
+          currentFilter = card.getAttribute('data-summary-filter');
+          renderTasks();
+        }
+        card.addEventListener('click', activateSummaryFilter);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateSummaryFilter();
+          }
+        });
+      });
+
+      // Ordenação
+      sortSelect.addEventListener('change', function () {
+        currentSort = sortSelect.value;
+        renderTasks();
+      });
+
+      // Modal de exclusão
+      function openDeleteModal(task) {
+        pendingDeleteId = task.id;
+        deleteModalMessage.textContent = 'Tem certeza que deseja excluir "' + task.title + '"? Essa ação não pode ser desfeita.';
+        deleteModal.classList.remove('hidden');
+        cancelDeleteBtn.focus();
+      }
+
+      function closeDeleteModal() {
+        pendingDeleteId = null;
+        deleteModal.classList.add('hidden');
+      }
+
+      cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+      deleteModal.addEventListener('click', function (e) {
+        if (e.target === deleteModal) closeDeleteModal();
+      });
+
+      confirmDeleteBtn.addEventListener('click', function () {
+        if (!pendingDeleteId) return;
+        tasks = tasks.filter(function (t) { return t.id !== pendingDeleteId; });
+        if (editingTaskId === pendingDeleteId) editingTaskId = null;
+        closeDeleteModal();
+        renderTasks();
+        showToast('Tarefa excluída', 'delete');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !deleteModal.classList.contains('hidden')) {
+          closeDeleteModal();
+        }
+      });
+
+      // Inicialização
+      renderDate();
+      renderTasks();
+    })();
+  </script>
+
+
+</body></html>
